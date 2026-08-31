@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Automation Portfolio — Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #0a0e1a;
+            color: #e2e8f0;
+            overflow: hidden;
+        }
+
+        .deck {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            position: relative;
+        }
+
+        .language-toggle {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            display: flex;
+            gap: 12px;
+            z-index: 20;
+        }
+
+        .lang-btn {
+            padding: 10px 18px;
+            border: 2px solid #334155;
+            background: rgba(10, 14, 26, 0.9);
+            color: #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: 'Space Grotesk', sans-serif;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .lang-btn.active {
+            border-color: #00d9ff;
+            color: #00d9ff;
+            background: rgba(0, 217, 255, 0.1);
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+        }
+
+        .lang-btn:hover {
+            border-color: #00d9ff;
+            color: #00d9ff;
+            transform: translateY(-2px);
+        }
+
+        .slides {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Background animation */
+        .slide::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 217, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, -30px); }
+        }
+
+        .slide > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* HERO */
+        .slide-hero {
+            background: linear-gradient(135deg, #0a0e1a 0%, #1a1f2e 100%);
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .slide-hero h1 {
+            font-size: 4em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+
+        .slide-hero .subtitle {
+            font-size: 1.3em;
+            color: #94a3b8;
+            margin-bottom: 60px;
+            font-weight: 300;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .impact-card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 2px solid #334155;
+            border-radius: 12px;
+            padding: 35px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .impact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #00d9ff, #00ff88);
+            opacity: 0;
+            animation: slideInTop 0.6s ease-out forwards;
+        }
+
+        @keyframes slideInTop {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .impact-card:hover {
+            border-color: #00d9ff;
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 217, 255, 0.2);
+        }
+
+        .impact-card .number {
+            font-size: 3em;
+            font-weight: 700;
+            color: #00ff88;
+            margin-bottom: 10px;
+            counter-reset: num;
+        }
+
+        .impact-card .label {
+            font-size: 0.95em;
+            color: #cbd5e1;
+            font-weight: 400;
+        }
+
+        /* AGENT SLIDES */
+        .slide-agent {
+            background: linear-gradient(135deg, #0a0e1a 0%, #1a1f2e 100%);
+            align-items: flex-start;
+            padding-top: 40px;
+        }
+
+        .agent-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            width: 100%;
+            align-items: center;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .agent-left {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .agent-left h2 {
+            font-size: 2.8em;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+
+        .agent-left .description {
+            font-size: 1.1em;
+            line-height: 1.7;
+            color: #cbd5e1;
+            font-weight: 300;
+        }
+
+        .metrics {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .metric-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: rgba(0, 217, 255, 0.05);
+            border-left: 4px solid #00d9ff;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .metric-item:hover {
+            background: rgba(0, 217, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .metric-item .icon {
+            font-size: 1.8em;
+        }
+
+        .metric-item .value {
+            font-weight: 700;
+            color: #00ff88;
+            font-size: 1.15em;
+        }
+
+        .agent-right {
+            background: rgba(15, 23, 42, 0.7);
+            border: 2px solid #334155;
+            border-radius: 12px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+        }
+
+        .agent-right:hover {
+            border-color: #00d9ff;
+            box-shadow: 0 20px 40px rgba(0, 217, 255, 0.15);
+        }
+
+        .agent-right h3 {
+            margin-bottom: 25px;
+            color: #00d9ff;
+            font-size: 1.1em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .workflow {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .workflow-step {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            animation: fadeInLeft 0.6s ease-out both;
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .workflow-step:nth-child(1) { animation-delay: 0.1s; }
+        .workflow-step:nth-child(3) { animation-delay: 0.2s; }
+        .workflow-step:nth-child(5) { animation-delay: 0.3s; }
+        .workflow-step:nth-child(7) { animation-delay: 0.4s; }
+        .workflow-step:nth-child(9) { animation-delay: 0.5s; }
+
+        .step-number {
+            min-width: 45px;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #0a0e1a;
+            font-size: 1.1em;
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.4);
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-content .title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #e2e8f0;
+            font-size: 1em;
+        }
+
+        .step-content .description {
+            font-size: 0.95em;
+            color: #94a3b8;
+            font-weight: 300;
+        }
+
+        .arrow {
+            width: 2px;
+            height: 25px;
+            background: linear-gradient(180deg, #00d9ff, transparent);
+            margin-left: 22px;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .mcps {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid #334155;
+        }
+
+        .mcps h4 {
+            font-size: 0.85em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #00d9ff;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .mcp-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .mcp-tag {
+            background: rgba(0, 217, 255, 0.1);
+            border: 1px solid #00d9ff;
+            color: #00d9ff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .mcp-tag:hover {
+            background: rgba(0, 217, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 217, 255, 0.2);
+        }
+
+        /* TECH STACK */
+        .slide-techstack {
+            background: linear-gradient(135deg, #0a0e1a 0%, #1a1f2e 100%);
+        }
+
+        .slide-techstack h2 {
+            font-size: 2.8em;
+            font-weight: 700;
+            margin-bottom: 50px;
+            text-align: center;
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stack-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .stack-item {
+            background: rgba(15, 23, 42, 0.6);
+            border: 2px solid #334155;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+        }
+
+        .stack-item:hover {
+            border-color: #00d9ff;
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 217, 255, 0.2);
+        }
+
+        .stack-item .name {
+            font-weight: 700;
+            color: #e2e8f0;
+            margin-bottom: 8px;
+            font-size: 1em;
+        }
+
+        .stack-item .category {
+            font-size: 0.8em;
+            color: #00d9ff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        /* CONTACT SLIDE */
+        .slide-contact {
+            background: linear-gradient(135deg, #0a0e1a 0%, #1a1f2e 100%);
+            text-align: center;
+        }
+
+        .slide-contact h2 {
+            font-size: 2.8em;
+            font-weight: 700;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .contact-text {
+            font-size: 1.3em;
+            line-height: 1.8;
+            color: #cbd5e1;
+            max-width: 900px;
+            margin-bottom: 60px;
+            font-weight: 300;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            max-width: 800px;
+            margin-bottom: 40px;
+        }
+
+        .contact-card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 2px solid #334155;
+            border-radius: 12px;
+            padding: 30px;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-card:hover {
+            border-color: #00d9ff;
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 217, 255, 0.2);
+        }
+
+        .contact-card h3 {
+            font-size: 1.15em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #00d9ff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-card p {
+            color: #cbd5e1;
+            margin-bottom: 12px;
+            word-break: break-all;
+            font-weight: 300;
+        }
+
+        .contact-btn {
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            color: #0a0e1a;
+            border: none;
+            padding: 12px 24px;
+            font-size: 0.9em;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 12px;
+            font-family: 'Space Grotesk', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 10px 25px rgba(0, 217, 255, 0.4);
+        }
+
+        .external-link {
+            display: inline-block;
+            background: rgba(0, 217, 255, 0.1);
+            border: 2px solid #00d9ff;
+            color: #00d9ff;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            margin: 0 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9em;
+        }
+
+        .external-link:hover {
+            background: rgba(0, 217, 255, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 217, 255, 0.3);
+        }
+
+        /* NAVIGATION */
+        .nav-buttons {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .nav-btn {
+            width: 55px;
+            height: 55px;
+            border: 2px solid #334155;
+            background: rgba(10, 14, 26, 0.9);
+            color: #e2e8f0;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            backdrop-filter: blur(10px);
+            font-weight: 700;
+        }
+
+        .nav-btn:hover {
+            border-color: #00d9ff;
+            color: #00d9ff;
+            transform: scale(1.15);
+            box-shadow: 0 0 25px rgba(0, 217, 255, 0.4);
+        }
+
+        .nav-dots {
+            display: flex;
+            gap: 12px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #334155;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .dot.active {
+            background: #00d9ff;
+            transform: scale(1.4);
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.6);
+        }
+
+        .dot:hover {
+            border-color: #00d9ff;
+        }
+
+        .slide-counter {
+            position: absolute;
+            top: 30px;
+            left: 40px;
+            font-size: 0.95em;
+            color: #94a3b8;
+            font-weight: 500;
+            letter-spacing: 2px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #00d9ff, #00ff88);
+            color: #0a0e1a;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-weight: 700;
+            animation: slideInUp 0.3s ease-out;
+            z-index: 100;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9em;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .counter {
+            font-feature-settings: "tnum";
+        }
+    </style>
+</head>
+<body>
+    <div class="deck">
+        <div class="language-toggle">
+            <button class="lang-btn active" id="lang-es" onclick="setLanguage('es')">ES</button>
+            <button class="lang-btn" id="lang-en" onclick="setLanguage('en')">EN</button>
+        </div>
+
+        <div class="slide-counter"><span id="current">1</span> / <span id="total">10</span></div>
+
+        <div class="slides" id="slides">
+            <!-- SLIDE 1: HERO -->
+            <div class="slide slide-hero">
+                <h1 data-i18n="hero_title">AI Automation Portfolio</h1>
+                <p class="subtitle" data-i18n="hero_subtitle">Automatizando +18 horas semanales de trabajo manual en 7 plataformas de publicidad</p>
+                <div class="impact-grid">
+                    <div class="impact-card">
+                        <div class="number counter" data-count="18">0</div>
+                        <div class="label" data-i18n="impact_hours">Horas/semana ahorradas</div>
+                    </div>
+                    <div class="impact-card">
+                        <div class="number counter" data-count="429">0</div>
+                        <div class="label" data-i18n="impact_reports">Reports automáticos/año</div>
+                    </div>
+                    <div class="impact-card">
+                        <div class="number counter" data-count="14600">0</div>
+                        <div class="label" data-i18n="impact_variations">Variaciones generadas/año</div>
+                    </div>
+                    <div class="impact-card">
+                        <div class="number counter" data-count="0">∞</div>
+                        <div class="label" data-i18n="impact_manual">Intervención manual</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 2: MEDIA BUYER COPILOT -->
+            <div class="slide slide-agent">
+                <div class="agent-container">
+                    <div class="agent-left">
+                        <h2 data-i18n="mb_title">Media Buyer Copilot</h2>
+                        <p class="description" data-i18n="mb_before">Antes: 2 Media Buyers analizaban manualmente 7 plataformas, cientos de campañas, 45-60 minutos diarios (7 días/semana). Riesgo: olvidos de campañas clave.</p>
+                        <p class="description" style="color: #00ff88; margin-top: 15px;" data-i18n="mb_after">Ahora: Análisis automático + recomendaciones en Telegram. Acción con 1 click.</p>
+                        <div class="metrics">
+                            <div class="metric-item">
+                                <span class="icon">⚡</span>
+                                <span><span class="value" data-i18n="mb_metric1">14 horas/semana</span> <span data-i18n="mb_metric1_desc">ahorradas (2 MB × 45-60 min/día, 7 días)</span></span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="icon">🎯</span>
+                                <span><span class="value" data-i18n="mb_metric2">0</span> <span data-i18n="mb_metric2_desc">campañas olvidadas</span></span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="icon">📊</span>
+                                <span><span class="value" data-i18n="mb_metric3">100%</span> <span data-i18n="mb_metric3_desc">de campañas analizadas</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="agent-right">
+                        <h3 data-i18n="mb_workflow">Workflow: Console API → Análisis → Telegram</h3>
+                        <div class="workflow">
+                            <div class="workflow-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <div class="title" data-i18n="mb_step1_title">Extrae datos</div>
+                                    <div class="description" data-i18n="mb_step1_desc">Console API pulls campaign metrics en vivo (7 plataformas)</div>
+                                </div>
+                            </div>
+                            <div class="arrow"></div>
+
+                            <div class="workflow-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <div class="title" data-i18n="mb_step2_title">Análisis inteligente + Binomial</div>
+                                    <div class="description" data-i18n="mb_step2_desc">Analiza performance de campañas (múltiples métricas), compara con otros días, otras campaigns de esa offer, test estadístico binomial</div>
+                                </div>
+                            </div>
+                            <div class="arrow"></div>
+
+                            <div class="workflow-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <div class="title" data-i18n="mb_step3_title">Ranking + recomendaciones</div>
+                                    <div class="description" data-i18n="mb_step3_desc">Ordena por prioridad, sugiere acciones específicas</div>
+                                </div>
+                            </div>
+                            <div class="arrow"></div>
+
+                            <div class="workflow-step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <div class="title" data-i18n="mb_step4_title">Telegram + 1-click actions</div>
+                                    <div class="description" data-i18n="mb_step4_desc">MB revisa, clica botón "Apply" → cambios se ejecutan automáticamente</div>
+                                </div>
+                            </div>
+
+                            <div class="mcps">
+                                <h4 data-i18n="platforms_label">Plataformas integradas</h4>
+                                <div class="mcp-tags">
+                                    <span class="mcp-tag">Outbrain</span>
+                                    <span class="mcp-tag">MediaGo</span>
+                                    <span class="mcp-tag">Taboola</span>
+                                    <span class="mcp-tag">MGID</span>
+                                    <span class="mcp-tag">Adskeeper</span>
+                                    <span class="mcp-tag">NewsBreak</span>
+                                    <span class="mcp-tag">RevContent</span>
+                                    <span class="mcp-tag">Telegram</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 3: WINNER VARIATION GENERATOR -->
+            <div class="slide slide-agent">
+                <div class="agent-container">
+                    <div class="agent-left">
+                        <h2 data-i18n="wv_title">Winner Variation Generator</h2>
+                        <p class="description" data-i18n="wv_before">Antes: Analizar winners era imposible (hubiera tomado horas/día de análisis manual).</p>
+                        <p class="description" style="color: #00ff88; margin-top: 15px;" data-i18n="wv_after">Ahora: Analiza day by day, genera automáticamente 3-5 variaciones por winner con Gemini + Higgsfield.</p>
+                        <div class="metrics">
+                            <div class="metric-item">
+                                <span class="icon">🏆</span>
+                                <span><span class="value counter" data-count="10">0</span> <span data-i18n="wv_metric1">Winners/día</span></span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="icon">🎨</span>
+                                <span><span class="value counter" data-count="40">0</span> <span data-i18n="wv_metric2">variaciones/día</span></span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="icon">⚡</span>
+                                <span><span class="value counter" data-count="14600">0</span> <span data-i18n="wv_metric3">variaciones/año</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="agent-right">
+                        <h3 data-i18n="wv_workflow">Workflow: 7 MCPs → Análisis → Gemini → Higgsfield</h3>
+                        <div class="workflow">
+                            <div class="workflow-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <div class="title" data-i18n="wv_step1">Extrae performance</div>
+                                    <div class="description" data-i18n="wv_step1_desc">7 MCPs — metrics del día anterior</div>
+                                </div>
+                            </div>
+                            <div class="arrow"></div>
+
+                            <div class="workflow-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <div class="title" data-i18n="wv_step2">Identifica Winners</div>
+                                    <div class="description" data-i18n="wv_step2_desc">Scoring: CTR, CPC, conversion rate, ROI → ~10 winners/día</div>
+                                </div>
+                            </div>
+                            <div class="arrow"></div>
+
+                            <div class="workflow-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <div class="title" data-i18n="wv_step3">Analiza características</div>
+                                    <div class="description" data-i18n="wv_step3_desc">Extrae headlines, copy, imagery patterns, angle del winning ad</div>
+                                </div>
+                            </div>
+                            <div class="arrow"></div>
+
+                            <div class="workflow-step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <div class="title" data-i18n="wv_step4">Genera variaciones</div>
+                                    <div class="description" data-i18n="wv_step4_desc">Gemini + Higgsfield crean 3-5 variaciones por winner (~40/día)</div>
+                                </div>
+                            </div>
+                            <div class="arrow"></div>
+
+                            <div class="workflow-step">
+                                <div class="step-number">5</div>
+                                <div class="step-content">
+                                    <div class="title" data-i18n="wv_step5">Ready to deploy</div>
+                                    <div class="description" data-i18n="wv_step5_desc">Sheet con variaciones → listo para revisar y ejecutar</div>
+                                </div>
+                            </div>
+
+                            <div class="mcps">
+                                <h4 data-i18n="platforms_label">Plataformas + AI</h4>
+                                <div class="mcp-tags">
+                                    <span class="mcp-tag">7 Platforms</span>
+                                    <span class="mcp-tag">Gemini</span>
+                                    <span class="mcp-tag">Higgsfield</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 4: DAILY REPORT BOT -->
+            <div class="slide slide-agent">
+                <div class="agent-container">
+                    <div class="agent-left">
+                        <h2 data-i18n="dr_title">Daily Report Bot</h2>
+                        <p class="description" data-i18n="dr_before">Antes: 1 hora diaria compilando datos de 7 plataformas, creando gráficos, reportes (7 días/semana).</p>
+                        <p class="description" style="color: #00ff88; margin-top: 15px;" data-i18n="dr_after">Ahora: Genera PNG + envía a Telegram o correo. Personalizado por usuario. <span class="value counter" data-count="429">0</span> reports/año.</p>
+                        <div class="metrics">
+                            <div class="metric-item">
+                                <span class="icon">⚡</span>
+                                <span><span class="value" data-i18n="dr_metric1">7 horas/semana</span> <span data-i18n="dr_metric1_desc">ahorradas (1h/día × 7 días)</span></span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="icon">📈</span>
+                                <span><span class="value counter" data-count="429">0</span> <span data-i18n="dr_metric2">reports automáticos/año</span></span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="icon">📧</span>
+                                <span data-i18n="dr_metric3">PNG + Email personalizado por usuario</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="agent-right">
+                        <h3 data-i18n="dr_workflow">Workflow: 7 MCPs → PNG → Telegram/Email</h3>
+                        <div class="workflow">
+                            <div class="workflow-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <div class="title" data-i18n="dr_step1">Agrega datos</div>
+                                    <div class="description" data-i18n="dr_step1_desc">7 MCPs en paralelo (daily, weekly, monthly)</div>
+                                </div>
+                            </div>
+                            <div class="arrow"></div>
+
+                            <div class="workflow-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <div class="title" data-i18n="dr_step2">Procesa + calcula</div>
+                                    <div class="description" data-i18n="dr_step2_desc">Cost, Revenue, Margin, WoW, KPIs clave</div>
+                                </div>
+                            </div>
+                            <div class="arrow"></div>
+
+                            <div class="workflow-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <div class="title" data-i18n="dr_step3">Genera PNG visual</div>
+                                    <div class="description" data-i18n="dr_step3_desc">Gráficos, tablas, colores temáticos → imagen estática</div>
+                                </div>
+                            </div>
+                            <div class="arrow"></div>
+
+                            <div class="workflow-step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <div class="title" data-i18n="dr_step4">Envía a Telegram o Email</div>
+                                    <div class="description" data-i18n="dr_step4_desc">Destino y contenido personalizados según usuario (429/año)</div>
+                                </div>
+                            </div>
+
+                            <div class="mcps">
+                                <h4 data-i18n="platforms_label">Plataformas integradas (7)</h4>
+                                <div class="mcp-tags">
+                                    <span class="mcp-tag">Taboola</span>
+                                    <span class="mcp-tag">Outbrain</span>
+                                    <span class="mcp-tag">MGID</span>
+                                    <span class="mcp-tag">NewsBreak</span>
+                                    <span class="mcp-tag">MediaGo</span>
+                                    <span class="mcp-tag">Adskeeper</span>
+                                    <span class="mcp-tag">RevContent</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 5: TASK REMINDERS BOT -->
+            <div class="slide slide-agent">
+                <div class="agent-container">
+                    <div class="agent-left">
+                        <h2 data-i18n="tr_title">Task Reminders Bot</h2>
+                        <p class="description" data-i18n="tr_before">Sistema de recordatorios automáticos de tareas pendientes en Telegram con botones de acción.</p>
+                        <p class="description" style="color: #00ff88; margin-top: 15px;" data-i18n="tr_after">Con 1 click en el botón, activa y ejecuta automáticamente la tarea sin intervención manual.</p>
+                        <div class="metrics">
+                            <div class="metric-item">
+                                <span class="icon">✅</span>
+                                <span><span class="value" data-i18n="tr_metric1">100%</span> <span data-i18n="tr_metric1_desc">de tareas remembradas en Telegram</span></span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="icon">🎯</span>
+                                <span><span class="value" data-i18n="tr_metric2">1-click activation</span> <span data-i18n="tr_metric2_desc">— ejecuta automáticamente</span></span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="icon">⏰</span>
+                                <span data-i18n="tr_metric3">Horario personalizable por tarea</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="agent-right">
+                        <h3 data-i18n="tr_workflow">Workflow: Sheet → Filter → Telegram DM</h3>
+                        <div class="workflow">
+                            <div class="workflow-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <div class="title" data-i18n="tr_step1">Lee tareas</div>
+                                    <div class="description" data-i18n="tr_step1_desc">Google Sheet con tareas, deadlines, responsables</div>
+                                </div>
+                            </div>
+                            <div class="arrow"></div>
+
+                            <div class="workflow-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <div class="title" data-i18n="tr_step2">Filtra por fecha</div>
+                                    <div class="description" data-i18n="tr_step2_desc">Identifica tareas "due today" o "overdue"</div>
+                                </div>
+                            </div>
+                            <div class="arrow"></div>
+
+                            <div class="workflow-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <div class="title" data-i18n="tr_step3">Formatea mensaje</div>
+                                    <div class="description" data-i18n="tr_step3_desc">Tarea + deadline + descripción + botones</div>
+                                </div>
+                            </div>
+                            <div class="arrow"></div>
+
+                            <div class="workflow-step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <div class="title" data-i18n="tr_step4">1-click ejecución</div>
+                                    <div class="description" data-i18n="tr_step4_desc">Responsable clica botón → tarea se ejecuta automáticamente</div>
+                                </div>
+                            </div>
+
+                            <div class="mcps">
+                                <h4 data-i18n="platforms_label">Integraciones</h4>
+                                <div class="mcp-tags">
+                                    <span class="mcp-tag">Google Sheets API</span>
+                                    <span class="mcp-tag">Telegram Bot</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 6: BUDGET OPTIMIZER -->
+            <div class="slide slide-agent">
+                <div class="agent-container">
+                    <div class="agent-left">
+                        <h2 data-i18n="bo_title">Budget Optimizer</h2>
+                        <p class="description" data-i18n="bo_desc">Monitor en tiempo real de presupuestos en 7 plataformas. Detecta anomalías, overspend, underspend. Aplica ajustes automáticos.</p>
+                        <p class="description" style="color: #00ff88; margin-top: 15px;" data-i18n="bo_impact">Impacto: Maximiza ROI, evita quemadas de presupuesto, garantiza gasto diario objetivo.</p>
+                        <div class="metrics">
+                            <div class="metric-item">
+                                <span class="icon">💰</span>
+                                <span data-i18n="bo_metric1">7 plataformas monitoreadas en vivo 24/7</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="icon">🔄</span>
+                                <span><span class="value" data-i18n="bo_metric2">Automático</span> <span data-i18n="bo_metric2_desc">— sin intervención manual</span></span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="icon">⚡</span>
+                                <span data-i18n="bo_metric3">Ajustes instantáneos al detectar anomalía</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="agent-right">
+                        <h3 data-i18n="bo_workflow">Workflow: Monitor → Detecta → Ajusta</h3>
+                        <div class="workflow">
+                            <div class="workflow-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <div class="title" data-i18n="bo_step1">Poll 7 MCPs</div>
+                                    <div class="description" data-i18n="bo_step1_desc">Cada plataforma reporta gasto actual vs daily budget</div>
+                                </div>
+                            </div>
+                            <div class="arrow"></div>
+
+                            <div class="workflow-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <div class="title" data-i18n="bo_step2">Analiza patrones</div>
+                                    <div class="description" data-i18n="bo_step2_desc">Detecta overspend, underspend, ritmo anómalo</div>
+                                </div>
+                            </div>
+                            <div class="arrow"></div>
+
+                            <div class="workflow-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <div class="title" data-i18n="bo_step3">Calcula ajustes</div>
+                                    <div class="description" data-i18n="bo_step3_desc">Realloca presupuesto hacia campañas con mejor ROI</div>
+                                </div>
+                            </div>
+                            <div class="arrow"></div>
+
+                            <div class="workflow-step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <div class="title" data-i18n="bo_step4">Ejecuta cambios</div>
+                                    <div class="description" data-i18n="bo_step4_desc">API calls a cada plataforma para actualizar budgets</div>
+                                </div>
+                            </div>
+
+                            <div class="mcps">
+                                <h4 data-i18n="platforms_label">Plataformas (7)</h4>
+                                <div class="mcp-tags">
+                                    <span class="mcp-tag">Outbrain</span>
+                                    <span class="mcp-tag">Taboola</span>
+                                    <span class="mcp-tag">MediaGo</span>
+                                    <span class="mcp-tag">NewsBreak</span>
+                                    <span class="mcp-tag">MGID</span>
+                                    <span class="mcp-tag">Adskeeper</span>
+                                    <span class="mcp-tag">RevContent</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 7: FRAUD DETECTOR -->
+            <div class="slide slide-agent">
+                <div class="agent-container">
+                    <div class="agent-left">
+                        <h2 data-i18n="fd_title">Fraud Detector</h2>
+                        <p class="description" data-i18n="fd_before">Análisis imposible de hacer manualmente (tomaría horas/día). Detecta traffic anómalo, fake conversions, malicious sites.</p>
+                        <p class="description" style="color: #00ff88; margin-top: 15px;" data-i18n="fd_after">Impacto: Miles de fraudes flagged y prevenidos. 1-click para desactivar sites.</p>
+                        <div class="metrics">
+                            <div class="metric-item">
+                                <span class="icon">🚨</span>
+                                <span><span class="value" data-i18n="fd_metric1">Miles</span> <span data-i18n="fd_metric1_desc">de fraudes detectados/prevenidos</span></span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="icon">📊</span>
+                                <span data-i18n="fd_metric2">6 plataformas en paralelo (read-only safety)</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="icon">⚡</span>
+                                <span data-i18n="fd_metric3">Automático — análisis 24/7</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="agent-right">
+                        <h3 data-i18n="fd_workflow">Workflow: 6 MCPs → ML → Alertas</h3>
+                        <div class="workflow">
+                            <div class="workflow-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <div class="title" data-i18n="fd_step1">Extrae datos de tráfico</div>
+                                    <div class="description" data-i18n="fd_step1_desc">6 MCPs (read-only) — análisis seguro</div>
+                                </div>
+                            </div>
+                            <div class="arrow"></div>
+
+                            <div class="workflow-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <div class="title" data-i18n="fd_step2">Detección de anomalías</div>
+                                    <div class="description" data-i18n="fd_step2_desc">IPs repeat, geo anomalías, conversion rate extremo</div>
+                                </div>
+                            </div>
+                            <div class="arrow"></div>
+
+                            <div class="workflow-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <div class="title" data-i18n="fd_step3">Scoring + clasificación</div>
+                                    <div class="description" data-i18n="fd_step3_desc">Risk level por site, campaign, prelander</div>
+                                </div>
+                            </div>
+                            <div class="arrow"></div>
+
+                            <div class="workflow-step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <div class="title" data-i18n="fd_step4">Alerta + acción</div>
+                                    <div class="description" data-i18n="fd_step4_desc">Sheet + Telegram. 1-click para desactivar site</div>
+                                </div>
+                            </div>
+
+                            <div class="mcps">
+                                <h4 data-i18n="platforms_label">Plataformas (6)</h4>
+                                <div class="mcp-tags">
+                                    <span class="mcp-tag">Taboola</span>
+                                    <span class="mcp-tag">Outbrain</span>
+                                    <span class="mcp-tag">MGID</span>
+                                    <span class="mcp-tag">NewsBreak</span>
+                                    <span class="mcp-tag">MediaGo</span>
+                                    <span class="mcp-tag">Adskeeper</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 8: DOMAIN WATCHDOG -->
+            <div class="slide slide-agent">
+                <div class="agent-container">
+                    <div class="agent-left">
+                        <h2 data-i18n="dw_title">Domain Watchdog</h2>
+                        <p class="description" data-i18n="dw_desc">Monitoreo continuo de ~100 dominios diarios. Detecta cambios, downtime, SSL issues, redirect chains rotas.</p>
+                        <p class="description" style="color: #00ff88; margin-top: 15px;" data-i18n="dw_impact">Previene campaigns apuntando a dominios broken o suspicious.</p>
+                        <div class="metrics">
+                            <div class="metric-item">
+                                <span class="icon">🔗</span>
+                                <span><span class="value counter" data-count="100">0</span> <span data-i18n="dw_metric1">dominios monitoreados/día</span></span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="icon">🔍</span>
+                                <span data-i18n="dw_metric2">Detección automática de cambios</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="icon">⚡</span>
+                                <span data-i18n="dw_metric3">Alertas inmediatas 24/7</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="agent-right">
+                        <h3 data-i18n="dw_workflow">Workflow: Monitorea → Verifica → Alerta</h3>
+                        <div class="workflow">
+                            <div class="workflow-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <div class="title" data-i18n="dw_step1">Itera sobre dominios</div>
+                                    <div class="description" data-i18n="dw_step1_desc">~100 dominios de prelanders activos</div>
+                                </div>
+                            </div>
+                            <div class="arrow"></div>
+
+                            <div class="workflow-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <div class="title" data-i18n="dw_step2">Health checks</div>
+                                    <div class="description" data-i18n="dw_step2_desc">HTTP status, SSL cert, redirects, DNS, uptime</div>
+                                </div>
+                            </div>
+                            <div class="arrow"></div>
+
+                            <div class="workflow-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <div class="title" data-i18n="dw_step3">Detecta cambios</div>
+                                    <div class="description" data-i18n="dw_step3_desc">Compara con estado anterior (Sheet historial)</div>
+                                </div>
+                            </div>
+                            <div class="arrow"></div>
+
+                            <div class="workflow-step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <div class="title" data-i18n="dw_step4">Alerta en Telegram</div>
+                                    <div class="description" data-i18n="dw_step4_desc">Domain down, SSL expired → notificación inmediata</div>
+                                </div>
+                            </div>
+
+                            <div class="mcps">
+                                <h4 data-i18n="platforms_label">Integraciones</h4>
+                                <div class="mcp-tags">
+                                    <span class="mcp-tag">HTTP Checks</span>
+                                    <span class="mcp-tag">Google Sheets</span>
+                                    <span class="mcp-tag">Telegram Bot</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 9: TECH STACK -->
+            <div class="slide slide-techstack">
+                <h2 data-i18n="tech_title">Tech Stack</h2>
+                <div class="stack-grid">
+                    <div class="stack-item">
+                        <div class="name">Outbrain</div>
+                        <div class="category">Native Ads</div>
+                    </div>
+                    <div class="stack-item">
+                        <div class="name">Taboola</div>
+                        <div class="category">Native Ads</div>
+                    </div>
+                    <div class="stack-item">
+                        <div class="name">MGID</div>
+                        <div class="category">Native Ads</div>
+                    </div>
+                    <div class="stack-item">
+                        <div class="name">NewsBreak</div>
+                        <div class="category">Native Ads</div>
+                    </div>
+                    <div class="stack-item">
+                        <div class="name">MediaGo</div>
+                        <div class="category">Native Ads</div>
+                    </div>
+                    <div class="stack-item">
+                        <div class="name">Adskeeper</div>
+                        <div class="category">Native Ads</div>
+                    </div>
+                    <div class="stack-item">
+                        <div class="name">RevContent</div>
+                        <div class="category">Native Ads</div>
+                    </div>
+                    <div class="stack-item">
+                        <div class="name">Claude API</div>
+                        <div class="category">AI/ML</div>
+                    </div>
+                    <div class="stack-item">
+                        <div class="name">Gemini</div>
+                        <div class="category">AI/ML</div>
+                    </div>
+                    <div class="stack-item">
+                        <div class="name">Higgsfield</div>
+                        <div class="category">Creative</div>
+                    </div>
+                    <div class="stack-item">
+                        <div class="name">Google Sheets</div>
+                        <div class="category">Data</div>
+                    </div>
+                    <div class="stack-item">
+                        <div class="name">Telegram Bot</div>
+                        <div class="category">Communication</div>
+                    </div>
+                    <div class="stack-item">
+                        <div class="name">GitHub Actions</div>
+                        <div class="category">Automation</div>
+                    </div>
+                    <div class="stack-item">
+                        <div class="name">Console API</div>
+                        <div class="category">Analytics</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 80px; text-align: center; position: relative; z-index: 1;">
+                    <p style="font-size: 1.2em; color: #cbd5e1; margin-bottom: 20px; font-weight: 500;" data-i18n="tech_summary">
+                        7 Native Ads + 2 AI/ML + Integrations + Automation = <strong style="color: #00ff88;" data-i18n="tech_complete">Complete Suite</strong>
+                    </p>
+                </div>
+            </div>
+
+            <!-- SLIDE 10: CONTACT -->
+            <div class="slide slide-contact">
+                <h2 data-i18n="contact_title">Let's Connect</h2>
+                <p class="contact-text" data-i18n="contact_subtitle">¿Cómo puede la automatización con IA transformar tus operaciones de marketing?</p>
+
+                <div class="contact-grid">
+                    <div class="contact-card">
+                        <h3 data-i18n="contact_email">Email</h3>
+                        <p>quim@maverickmedia.eu</p>
+                        <button class="contact-btn" onclick="copyToClipboard('quim@maverickmedia.eu')" data-i18n="contact_copy">Copy</button>
+                    </div>
+
+                    <div class="contact-card">
+                        <h3 data-i18n="contact_phone">Teléfono</h3>
+                        <p>+34 622776489</p>
+                        <button class="contact-btn" onclick="copyToClipboard('+34 622776489')" data-i18n="contact_copy">Copy</button>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 30px; position: relative; z-index: 1;">
+                    <a href="https://www.linkedin.com/in/quim-bolt%C3%B3-0ba252156/" target="_blank" class="external-link" data-i18n="contact_linkedin">LinkedIn Profile</a>
+                    <a href="#" onclick="downloadCV()" class="external-link" data-i18n="contact_cv">Descargar CV</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- NAVIGATION -->
+        <div class="nav-buttons">
+            <button class="nav-btn" onclick="prevSlide()">←</button>
+            <div class="nav-dots" id="dots"></div>
+            <button class="nav-btn" onclick="nextSlide()">→</button>
+        </div>
+    </div>
+
+    <script>
+        const translations = {
+            es: {
+                hero_title: "AI Automation Projects",
+                hero_subtitle: "Automatizando +18 horas semanales de trabajo manual en 7 plataformas de publicidad",
+                impact_hours: "Horas/semana ahorradas",
+                impact_reports: "Reports automáticos/año",
+                impact_variations: "Variaciones generadas/año",
+                impact_manual: "Intervención manual",
+                mb_title: "Media Buyer Copilot",
+                mb_before: "Antes: 2 Media Buyers analizaban manualmente 7 plataformas, cientos de campañas, 45-60 minutos diarios (7 días/semana). Riesgo: olvidos de campañas clave.",
+                mb_after: "Ahora: Análisis automático + recomendaciones en Telegram. Acción con 1 click.",
+                mb_metric1: "14 horas/semana",
+                mb_metric1_desc: "ahorradas (2 MB × 45-60 min/día, 7 días)",
+                mb_metric2: "0",
+                mb_metric2_desc: "campañas olvidadas",
+                mb_metric3: "100%",
+                mb_metric3_desc: "de campañas analizadas",
+                mb_workflow: "Workflow: Console API → Análisis → Telegram",
+                mb_step1_title: "Extrae datos",
+                mb_step1_desc: "Console API pulls campaign metrics en vivo (7 plataformas)",
+                mb_step2_title: "Análisis inteligente + Binomial",
+                mb_step2_desc: "Analiza performance de campañas (múltiples métricas), compara con otros días, otras campaigns de esa offer, test estadístico binomial",
+                mb_step3_title: "Ranking + recomendaciones",
+                mb_step3_desc: "Ordena por prioridad, sugiere acciones específicas",
+                mb_step4_title: "Telegram + 1-click actions",
+                mb_step4_desc: "MB revisa, clica botón \"Apply\" → cambios se ejecutan automáticamente",
+                wv_title: "Winner Variation Generator",
+                wv_before: "Antes: Analizar winners era imposible (hubiera tomado horas/día de análisis manual).",
+                wv_after: "Ahora: Analiza day by day, genera automáticamente 3-5 variaciones por winner con Gemini + Higgsfield.",
+                wv_metric1: "Winners/día",
+                wv_metric2: "variaciones/día",
+                wv_metric3: "variaciones/año",
+                wv_workflow: "Workflow: 7 MCPs → Análisis → Gemini → Higgsfield",
+                wv_step1: "Extrae performance",
+                wv_step1_desc: "7 MCPs — metrics del día anterior",
+                wv_step2: "Identifica Winners",
+                wv_step2_desc: "Scoring: CTR, CPC, conversion rate, ROI → ~10 winners/día",
+                wv_step3: "Analiza características",
+                wv_step3_desc: "Extrae headlines, copy, imagery patterns, angle del winning ad",
+                wv_step4: "Genera variaciones",
+                wv_step4_desc: "Gemini + Higgsfield crean 3-5 variaciones por winner (~40/día)",
+                wv_step5: "Ready to deploy",
+                wv_step5_desc: "Sheet con variaciones → listo para revisar y ejecutar",
+                dr_title: "Daily Report Bot",
+                dr_before: "Antes: 1 hora diaria compilando datos de 7 plataformas, creando gráficos, reportes (7 días/semana).",
+                dr_after: "Ahora: Genera PNG + envía a Telegram o correo. Personalizado por usuario. 429 reports/año.",
+                dr_metric1: "7 horas/semana",
+                dr_metric1_desc: "ahorradas (1h/día × 7 días)",
+                dr_metric2: "reports automáticos/año",
+                dr_metric3: "PNG + Email personalizado por usuario",
+                dr_workflow: "Workflow: 7 MCPs → PNG → Telegram/Email",
+                dr_step1: "Agrega datos",
+                dr_step1_desc: "7 MCPs en paralelo (daily, weekly, monthly)",
+                dr_step2: "Procesa + calcula",
+                dr_step2_desc: "Cost, Revenue, Margin, WoW, KPIs clave",
+                dr_step3: "Genera PNG visual",
+                dr_step3_desc: "Gráficos, tablas, colores temáticos → imagen estática",
+                dr_step4: "Envía a Telegram o Email",
+                dr_step4_desc: "Destino y contenido personalizados según usuario (429/año)",
+                tr_title: "Task Reminders Bot",
+                tr_before: "Sistema de recordatorios automáticos de tareas pendientes en Telegram con botones de acción.",
+                tr_after: "Con 1 click en el botón, activa y ejecuta automáticamente la tarea sin intervención manual.",
+                tr_metric1: "100%",
+                tr_metric1_desc: "de tareas remembradas en Telegram",
+                tr_metric2: "1-click activation",
+                tr_metric2_desc: "— ejecuta automáticamente",
+                tr_metric3: "Horario personalizable por tarea",
+                tr_workflow: "Workflow: Sheet → Filter → Telegram DM",
+                tr_step1: "Lee tareas",
+                tr_step1_desc: "Google Sheet con tareas, deadlines, responsables",
+                tr_step2: "Filtra por fecha",
+                tr_step2_desc: "Identifica tareas \"due today\" o \"overdue\"",
+                tr_step3: "Formatea mensaje",
+                tr_step3_desc: "Tarea + deadline + descripción + botones",
+                tr_step4: "1-click ejecución",
+                tr_step4_desc: "Responsable clica botón → tarea se ejecuta automáticamente",
+                bo_title: "Budget Optimizer",
+                bo_desc: "Monitor en tiempo real de presupuestos en 7 plataformas. Detecta anomalías, overspend, underspend. Aplica ajustes automáticos.",
+                bo_impact: "Impacto: Maximiza ROI, evita quemadas de presupuesto, garantiza gasto diario objetivo.",
+                bo_metric1: "7 plataformas monitoreadas en vivo 24/7",
+                bo_metric2: "Automático",
+                bo_metric2_desc: "— sin intervención manual",
+                bo_metric3: "Ajustes instantáneos al detectar anomalía",
+                bo_workflow: "Workflow: Monitor → Detecta → Ajusta",
+                bo_step1: "Poll 7 MCPs",
+                bo_step1_desc: "Cada plataforma reporta gasto actual vs daily budget",
+                bo_step2: "Analiza patrones",
+                bo_step2_desc: "Detecta overspend, underspend, ritmo anómalo",
+                bo_step3: "Calcula ajustes",
+                bo_step3_desc: "Realloca presupuesto hacia campañas con mejor ROI",
+                bo_step4: "Ejecuta cambios",
+                bo_step4_desc: "API calls a cada plataforma para actualizar budgets",
+                fd_title: "Fraud Detector",
+                fd_before: "Análisis imposible de hacer manualmente (tomaría horas/día). Detecta traffic anómalo, fake conversions, malicious sites.",
+                fd_after: "Impacto: Miles de fraudes flagged y prevenidos. 1-click para desactivar sites.",
+                fd_metric1: "Miles",
+                fd_metric1_desc: "de fraudes detectados/prevenidos",
+                fd_metric2: "6 plataformas en paralelo (read-only safety)",
+                fd_metric3: "Automático — análisis 24/7",
+                fd_workflow: "Workflow: 6 MCPs → ML → Alertas",
+                fd_step1: "Extrae datos de tráfico",
+                fd_step1_desc: "6 MCPs (read-only) — análisis seguro",
+                fd_step2: "Detección de anomalías",
+                fd_step2_desc: "IPs repeat, geo anomalías, conversion rate extremo",
+                fd_step3: "Scoring + clasificación",
+                fd_step3_desc: "Risk level por site, campaign, prelander",
+                fd_step4: "Alerta + acción",
+                fd_step4_desc: "Sheet + Telegram. 1-click para desactivar site",
+                dw_title: "Domain Watchdog",
+                dw_desc: "Monitoreo continuo de ~100 dominios diarios. Detecta cambios, downtime, SSL issues, redirect chains rotas.",
+                dw_impact: "Previene campaigns apuntando a dominios broken o suspicious.",
+                dw_metric1: "dominios monitoreados/día",
+                dw_metric2: "Detección automática de cambios",
+                dw_metric3: "Alertas inmediatas 24/7",
+                dw_workflow: "Workflow: Monitorea → Verifica → Alerta",
+                dw_step1: "Itera sobre dominios",
+                dw_step1_desc: "~100 dominios de prelanders activos",
+                dw_step2: "Health checks",
+                dw_step2_desc: "HTTP status, SSL cert, redirects, DNS, uptime",
+                dw_step3: "Detecta cambios",
+                dw_step3_desc: "Compara con estado anterior (Sheet historial)",
+                dw_step4: "Alerta en Telegram",
+                dw_step4_desc: "Domain down, SSL expired → notificación inmediata",
+                tech_title: "Tech Stack",
+                tech_summary: "7 Native Ads + 2 AI/ML + Integrations + Automation =",
+                tech_complete: "Complete Suite",
+                platforms_label: "Plataformas integradas",
+                contact_title: "Let's Connect",
+                contact_subtitle: "¿Cómo puede la automatización con IA transformar tus operaciones de marketing?",
+                contact_email: "Email",
+                contact_phone: "Teléfono",
+                contact_copy: "Copy",
+                contact_linkedin: "LinkedIn Profile",
+                contact_cv: "Descargar CV"
+            },
+            en: {
+                hero_title: "AI Automation Projects",
+                hero_subtitle: "Automating 18+ hours per week of manual work across 7 advertising platforms",
+                impact_hours: "Hours/week saved",
+                impact_reports: "Automatic reports/year",
+                impact_variations: "Variations generated/year",
+                impact_manual: "Manual intervention",
+                mb_title: "Media Buyer Copilot",
+                mb_before: "Before: 2 Media Buyers manually analyzed 7 platforms, hundreds of campaigns, 45-60 minutes daily (7 days/week). Risk: missing key campaigns.",
+                mb_after: "Now: Automatic analysis + Telegram recommendations. Action with 1 click.",
+                mb_metric1: "14 hours/week",
+                mb_metric1_desc: "saved (2 MB × 45-60 min/day, 7 days)",
+                mb_metric2: "0",
+                mb_metric2_desc: "campaigns missed",
+                mb_metric3: "100%",
+                mb_metric3_desc: "of campaigns analyzed",
+                mb_workflow: "Workflow: Console API → Analysis → Telegram",
+                mb_step1_title: "Extract data",
+                mb_step1_desc: "Console API pulls campaign metrics live (7 platforms)",
+                mb_step2_title: "Smart Analysis + Binomial",
+                mb_step2_desc: "Analyzes campaign performance (multiple metrics), compares across days, other campaigns of that offer, binomial statistical test",
+                mb_step3_title: "Ranking + recommendations",
+                mb_step3_desc: "Orders by priority, suggests specific actions",
+                mb_step4_title: "Telegram + 1-click actions",
+                mb_step4_desc: "MB reviews, clicks \"Apply\" button → changes execute automatically",
+                wv_title: "Winner Variation Generator",
+                wv_before: "Before: Analyzing campaign winners was impossible (would take hours/day of manual analysis).",
+                wv_after: "Now: Analyzes day by day, automatically generates 3-5 variations per winner with Gemini + Higgsfield.",
+                wv_metric1: "Winners/day",
+                wv_metric2: "variations/day",
+                wv_metric3: "variations/year",
+                wv_workflow: "Workflow: 7 MCPs → Analysis → Gemini → Higgsfield",
+                wv_step1: "Extract performance",
+                wv_step1_desc: "7 MCPs — metrics from previous day",
+                wv_step2: "Identify Winners",
+                wv_step2_desc: "Scoring: CTR, CPC, conversion rate, ROI → ~10 winners/day",
+                wv_step3: "Analyze characteristics",
+                wv_step3_desc: "Extract headlines, copy, imagery patterns, winning ad angle",
+                wv_step4: "Generate variations",
+                wv_step4_desc: "Gemini + Higgsfield create 3-5 variations per winner (~40/day)",
+                wv_step5: "Ready to deploy",
+                wv_step5_desc: "Sheet with variations → ready for review and execution",
+                dr_title: "Daily Report Bot",
+                dr_before: "Before: 1 hour daily compiling data from 7 platforms, creating charts, reports (7 days/week).",
+                dr_after: "Now: Generates PNG + sends to Telegram or email. Personalized per user. 429 reports/year.",
+                dr_metric1: "7 hours/week",
+                dr_metric1_desc: "saved (1h/day × 7 days)",
+                dr_metric2: "automatic reports/year",
+                dr_metric3: "PNG + Email personalized per user",
+                dr_workflow: "Workflow: 7 MCPs → PNG → Telegram/Email",
+                dr_step1: "Aggregate data",
+                dr_step1_desc: "7 MCPs in parallel (daily, weekly, monthly)",
+                dr_step2: "Process + calculate",
+                dr_step2_desc: "Cost, Revenue, Margin, WoW, key KPIs",
+                dr_step3: "Generate PNG visual",
+                dr_step3_desc: "Charts, tables, themed colors → static image",
+                dr_step4: "Send to Telegram or Email",
+                dr_step4_desc: "Destination and content personalized per user (429/year)",
+                tr_title: "Task Reminders Bot",
+                tr_before: "System of automatic reminders of pending tasks on Telegram with action buttons.",
+                tr_after: "With 1 click on the button, activates and executes the task automatically without manual intervention.",
+                tr_metric1: "100%",
+                tr_metric1_desc: "of tasks reminded on Telegram",
+                tr_metric2: "1-click activation",
+                tr_metric2_desc: "— executes automatically",
+                tr_metric3: "Customizable schedule per task",
+                tr_workflow: "Workflow: Sheet → Filter → Telegram DM",
+                tr_step1: "Read tasks",
+                tr_step1_desc: "Google Sheet with tasks, deadlines, owners",
+                tr_step2: "Filter by date",
+                tr_step2_desc: "Identifies tasks \"due today\" or \"overdue\"",
+                tr_step3: "Format message",
+                tr_step3_desc: "Task + deadline + description + buttons",
+                tr_step4: "1-click execution",
+                tr_step4_desc: "Owner clicks button → task executes automatically",
+                bo_title: "Budget Optimizer",
+                bo_desc: "Real-time budget monitoring across 7 platforms. Detects anomalies, overspend, underspend. Applies automatic adjustments.",
+                bo_impact: "Impact: Maximizes ROI, prevents budget burn, guarantees daily spend target.",
+                bo_metric1: "7 platforms monitored live 24/7",
+                bo_metric2: "Automatic",
+                bo_metric2_desc: "— no manual intervention",
+                bo_metric3: "Instant adjustments when anomaly detected",
+                bo_workflow: "Workflow: Monitor → Detect → Adjust",
+                bo_step1: "Poll 7 MCPs",
+                bo_step1_desc: "Each platform reports current spend vs daily budget",
+                bo_step2: "Analyze patterns",
+                bo_step2_desc: "Detect overspend, underspend, anomalous pace",
+                bo_step3: "Calculate adjustments",
+                bo_step3_desc: "Reallocate budget towards better-performing campaigns",
+                bo_step4: "Execute changes",
+                bo_step4_desc: "API calls to each platform to update budgets",
+                fd_title: "Fraud Detector",
+                fd_before: "Analysis impossible to do manually (would take hours/day). Detects anomalous traffic, fake conversions, malicious sites.",
+                fd_after: "Impact: Thousands of frauds flagged and prevented. 1-click to disable sites.",
+                fd_metric1: "Thousands",
+                fd_metric1_desc: "of frauds detected/prevented",
+                fd_metric2: "6 platforms in parallel (read-only safety)",
+                fd_metric3: "Automatic — 24/7 analysis",
+                fd_workflow: "Workflow: 6 MCPs → ML → Alerts",
+                fd_step1: "Extract traffic data",
+                fd_step1_desc: "6 MCPs (read-only) — safe analysis",
+                fd_step2: "Anomaly detection",
+                fd_step2_desc: "IP repeats, geo anomalies, extreme conversion rate",
+                fd_step3: "Scoring + classification",
+                fd_step3_desc: "Risk level per site, campaign, prelander",
+                fd_step4: "Alert + action",
+                fd_step4_desc: "Sheet + Telegram. 1-click to disable site",
+                dw_title: "Domain Watchdog",
+                dw_desc: "Continuous monitoring of ~100 domains daily. Detects changes, downtime, SSL issues, broken redirect chains.",
+                dw_impact: "Prevents campaigns pointing to broken or suspicious domains.",
+                dw_metric1: "domains monitored/day",
+                dw_metric2: "Automatic change detection",
+                dw_metric3: "Immediate alerts 24/7",
+                dw_workflow: "Workflow: Monitor → Verify → Alert",
+                dw_step1: "Iterate over domains",
+                dw_step1_desc: "~100 active prelander domains",
+                dw_step2: "Health checks",
+                dw_step2_desc: "HTTP status, SSL cert, redirects, DNS, uptime",
+                dw_step3: "Detect changes",
+                dw_step3_desc: "Compare with previous state (Sheet history)",
+                dw_step4: "Alert on Telegram",
+                dw_step4_desc: "Domain down, SSL expired → immediate notification",
+                tech_title: "Tech Stack",
+                tech_summary: "7 Native Ads + 2 AI/ML + Integrations + Automation =",
+                tech_complete: "Complete Suite",
+                platforms_label: "Integrated platforms",
+                contact_title: "Let's Connect",
+                contact_subtitle: "How can AI automation transform your marketing operations?",
+                contact_email: "Email",
+                contact_phone: "Phone",
+                contact_copy: "Copy",
+                contact_linkedin: "LinkedIn Profile",
+                contact_cv: "Download CV"
+            }
+        };
+
+        let currentLang = 'es';
+        let currentSlide = 0;
+        const totalSlides = 10;
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(`lang-${lang}`).classList.add('active');
+            updateAllText();
+        }
+
+        function updateAllText() {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.textContent = translations[currentLang][key];
+                }
+            });
+        }
+
+        function animateCounters() {
+            document.querySelectorAll('.counter').forEach(el => {
+                const target = parseInt(el.getAttribute('data-count')) || el.textContent;
+                if (target === '∞') return;
+
+                let current = 0;
+                const increment = target / 30;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        el.textContent = target.toLocaleString();
+                        clearInterval(timer);
+                    } else {
+                        el.textContent = Math.floor(current).toLocaleString();
+                    }
+                }, 30);
+            });
+        }
+
+        function showSlide(n) {
+            const slides = document.getElementById('slides');
+            slides.style.transform = `translateX(-${n * 100}%)`;
+            document.getElementById('current').textContent = n + 1;
+            document.querySelectorAll('.dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === n);
+            });
+
+            if (n === 0) {
+                setTimeout(animateCounters, 300);
+            }
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const toast = document.createElement('div');
+                toast.className = 'toast';
+                toast.textContent = currentLang === 'es' ? '¡Copiado!' : 'Copied!';
+                document.body.appendChild(toast);
+                setTimeout(() => toast.remove(), 2000);
+            });
+        }
+
+        function downloadCV() {
+            const cvFile = currentLang === 'es' ? 'CV_Quim_Bolto_ES.pdf' : 'CV_Quim_Bolto_EN.pdf';
+            const link = document.createElement('a');
+            link.href = cvFile;
+            link.download = cvFile;
+            link.click();
+        }
+
+        function initDots() {
+            const dotsContainer = document.getElementById('dots');
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'dot' + (i === 0 ? ' active' : '');
+                dot.onclick = () => {
+                    currentSlide = i;
+                    showSlide(currentSlide);
+                };
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        initDots();
+        updateAllText();
+        animateCounters();
+    </script>
+</body>
+</html>
